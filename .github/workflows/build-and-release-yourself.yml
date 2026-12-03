@@ -29,9 +29,11 @@ env:
 
 jobs:
   inject:
-    # Explicit label: the macos-latest alias was stuck in the hosted queue
-    # ("job was not acquired by Runner"), while macos-26 starts normally.
-    runs-on: macos-26
+    # The arm64 macOS pool (macos-latest / macos-26) is heavily contended and
+    # jobs often die after 15 min with "job was not acquired by Runner".
+    # macos-15-intel is the reliable pool; the workflow already handles x86_64
+    # (uname -m -> ipapatch.macos-amd64) and only injects a prebuilt .deb.
+    runs-on: macos-15-intel
     permissions:
       contents: write
     steps:
