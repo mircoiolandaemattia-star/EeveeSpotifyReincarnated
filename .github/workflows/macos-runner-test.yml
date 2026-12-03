@@ -21,3 +21,14 @@ jobs:
           uname -a
           sw_vers
           echo "runner OK"
+
+  macos-26-write:
+    runs-on: macos-26
+    permissions:
+      contents: write
+    steps:
+      - name: Runner info
+        run: |
+          uname -a
+          sw_vers
+          echo "runner OK"
