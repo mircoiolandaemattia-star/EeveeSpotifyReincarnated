@@ -29,7 +29,9 @@ env:
 
 jobs:
   inject:
-    runs-on: macos-latest
+    # Explicit label: the macos-latest alias was stuck in the hosted queue
+    # ("job was not acquired by Runner"), while macos-26 starts normally.
+    runs-on: macos-26
     permissions:
       contents: write
     steps:
